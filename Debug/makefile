@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (13.3.rel1)
+# Toolchain: GNU Tools for STM32 (14.3.rel1)
 ################################################################################
 
 -include ../makefile.init
@@ -9,9 +9,8 @@ RM := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
--include Drivers/STM32H7xx_HAL_Driver/Src/subdir.mk
--include Core/Startup/subdir.mk
--include Core/Src/subdir.mk
+-include Startup/subdir.mk
+-include Src/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -34,34 +33,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := bmsTempMon
+BUILD_ARTIFACT_NAME := tmb_prototype_code_base
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-bmsTempMon.elf \
+tmb_prototype_code_base.elf \
 
 MAP_FILES += \
-bmsTempMon.map \
+tmb_prototype_code_base.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-bmsTempMon.list \
+tmb_prototype_code_base.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: bmsTempMon.elf secondary-outputs
+main-build: tmb_prototype_code_base.elf secondary-outputs
 
 # Tool invocations
-bmsTempMon.elf bmsTempMon.map: $(OBJS) $(USER_OBJS) C:\Github\MozeeMotorsports\mp7_bmsTempMon\STM32H743VITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "bmsTempMon.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Github\MozeeMotorsports\mp7_bmsTempMon\STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="bmsTempMon.map" -Wl,--gc-sections -static  -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+tmb_prototype_code_base.elf tmb_prototype_code_base.map: $(OBJS) $(USER_OBJS) C:\Users\leptichj\MSOE\Documents\tmb_proto\tmb_prototype_code_base\STM32G491RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "tmb_prototype_code_base.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\leptichj\MSOE\Documents\tmb_proto\tmb_prototype_code_base\STM32G491RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="tmb_prototype_code_base.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -70,14 +69,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-bmsTempMon.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "bmsTempMon.list"
+tmb_prototype_code_base.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "tmb_prototype_code_base.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) bmsTempMon.elf bmsTempMon.list bmsTempMon.map default.size.stdout
+	-$(RM) default.size.stdout tmb_prototype_code_base.elf tmb_prototype_code_base.list tmb_prototype_code_base.map
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)

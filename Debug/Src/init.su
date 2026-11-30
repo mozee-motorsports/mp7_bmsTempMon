@@ -1,0 +1,14 @@
+../Src/init.c:59:7:delay_cycles	16	static
+../Src/init.c:62:6:fpu_enable	4	static,ignoring_inline_asm
+../Src/init.c:71:6:init_adc1	8	static
+../Src/init.c:102:6:init_adc2	8	static
+../Src/init.c:131:6:init_adc3	8	static
+../Src/init.c:162:6:GPIO_init	4	static
+../Src/init.c:175:6:initTimer	4	static
+../Src/init.c:188:6:cycle	16	static
+../Src/init.c:234:6:fdcan_init	16	static
+../Src/init.c:280:5:fdcan1_send_ext	48	static
+../Src/init.c:306:5:temperature_calc	24	static
+../Src/init.c:317:6:sendCan	24	static
+../Src/init.c:333:5:maxtemp	24	static
+../Src/init.c:355:5:mintemp	24	static
